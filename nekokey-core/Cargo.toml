@@ -1,0 +1,20 @@
+[package]
+name = "nekokey-core"
+version = "0.2.0"
+edition = "2021"
+description = "Inti NekoKey: layout, tema, papan klip, incognito, swipe, terjemahan, jembatan JNI"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = ["jni-bridge"]
+jni-bridge = ["dep:jni"]
+
+[dependencies]
+jni = { version = "0.21", optional = true }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
